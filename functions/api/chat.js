@@ -2,7 +2,7 @@
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.AI) {
-      throw new Error("Workers AI binding is missing");
+      throw new Error("AI binding AI is missing");
     }
 
     const body = await request.json();
@@ -28,30 +28,34 @@ export async function onRequestPost({ request, env }) {
         messages: [
           {
             role: "system",
-            content:
-              "You are AIX, a helpful multilingual AI assistant. Answer naturally, accurately and clearly in the user's language. Help with general questions, writing, programming and translation."
+            content: "You are AIX, a helpful multilingual AI assistant. Always provide a clear final answer in the user's language. Do not output internal reasoning."
           },
           {
             role: "user",
             content: prompt
           }
         ],
-        max_tokens: 512,
+        chat_template_kwargs: {
+          enable_thinking: false
+        },
+        max_completion_tokens: 1024,
         temperature: 0.7
       }
     );
 
+    const message = result?.choices?.[0]?.message;
     const answer =
-      result?.choices?.[0]?.message?.content ??
-      result?.response ??
-      result?.output_text ??
-      null;
+      (typeof message?.content === "string" ? message.content : "") ||
+      (typeof result?.response === "string" ? result.response : "");
 
-    if (!answer) {
+    if (!answer.trim()) {
       return Response.json(
         {
-          error: "The AI returned an empty response",
-          details: JSON.stringify(result)
+          error: "Empty AI response",
+          details: JSON.stringify({
+            finish_reason: result?.choices?.[0]?.finish_reason,
+            usage: result?.usage
+          })
         },
         { status: 502 }
       );
