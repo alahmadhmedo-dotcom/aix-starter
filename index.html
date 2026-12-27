@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1c">
+  <meta name="description" content="AIX — accessible AI tools for everyone.">
+  <title>AIX — AI for Everyone</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AIX home"><span class="brand-mark">A</span><span>AIX</span></a>
+    <nav><a href="#tools" data-i18n="navTools">Tools</a><a href="#mission" data-i18n="navMission">Mission</a><a href="#roadmap" data-i18n="navRoadmap">Roadmap</a></nav>
+    <div class="header-actions">
+      <select id="language" aria-label="Language">
+        <option value="en">EN</option><option value="ar">AR</option><option value="de">DE</option>
+      </select>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">OPEN AI ACCESS · EARLY PREVIEW</span></div>
+      <h1 data-i18n="heroTitle">Intelligence<br><span>without borders.</span></h1>
+      <p class="hero-copy" data-i18n="heroCopy">AIX is an early-stage community project building simple, accessible AI tools for everyone.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#assistant" data-i18n="tryAssistant">Try the AI assistant</a>
+        <a class="button secondary" href="#mission" data-i18n="learnMore">Discover AIX</a>
+      </div>
+      <div class="hero-note" data-i18n="heroNote">No token sale. No promises of returns. Just building useful technology.</div>
+    </section>
+
+    <section id="assistant" class="assistant panel">
+      <div class="section-heading">
+        <div><div class="eyebrow">AIX / 01</div><h2 data-i18n="assistantTitle">Your AI workspace</h2></div>
+        <span class="status"><i></i><span data-i18n="demoMode">Demo mode</span></span>
+      </div>
+      <div class="tool-tabs" role="tablist">
+        <button class="tool-tab active" data-mode="chat" data-i18n="tabChat">Chat</button>
+        <button class="tool-tab" data-mode="write" data-i18n="tabWrite">Writing</button>
+        <button class="tool-tab" data-mode="code" data-i18n="tabCode">Coding</button>
+        <button class="tool-tab" data-mode="translate" data-i18n="tabTranslate">Translate</button>
+      </div>
+      <div class="chat-window" id="chatWindow" aria-live="polite">
+        <div class="welcome-message"><div class="bot-avatar">A</div><div><strong data-i18n="welcomeTitle">Welcome to AIX</strong><p data-i18n="welcomeCopy">Ask a question or choose a tool above. This preview runs in demo mode until an AI provider is configured.</p></div></div>
+      </div>
+      <form id="promptForm" class="prompt-form">
+        <textarea id="prompt" rows="2" data-i18n-placeholder="promptPlaceholder" placeholder="Ask AIX anything..." required></textarea>
+        <button class="send-button" type="submit" aria-label="Send">↑</button>
+      </form>
+      <div class="assistant-foot"><span data-i18n="privacyHint">Please don't enter passwords or sensitive personal information.</span><span> AIX Preview</span></div>
+    </section>
+
+    <section id="tools" class="tools-section">
+      <div class="section-heading"><div><div class="eyebrow">AIX / 02</div><h2 data-i18n="toolsTitle">One place. Many possibilities.</h2></div><p data-i18n="toolsCopy">A focused first set of tools, designed to grow with the community.</p></div>
+      <div class="tool-grid">
+        <article class="feature-card"><div class="feature-icon">✳</div><h3 data-i18n="cardChat">AI Chat</h3><p data-i18n="cardChatCopy">Explore ideas, understand topics and ask better questions.</p><span>01</span></article>
+        <article class="feature-card"><div class="feature-icon">✎</div><h3 data-i18n="cardWrite">AI Writing</h3><p data-i18n="cardWriteCopy">Draft, rewrite, summarize and improve your text.</p><span>02</span></article>
+        <article class="feature-card"><div class="feature-icon">{ }</div><h3 data-i18n="cardCode">AI Coding</h3><p data-i18n="cardCodeCopy">Get help understanding code and debugging ideas.</p><span>03</span></article>
+        <article class="feature-card"><div class="feature-icon">文</div><h3 data-i18n="cardTranslate">Translation</h3><p data-i18n="cardTranslateCopy">Work across languages with a multilingual assistant.</p><span>04</span></article>
+      </div>
+    </section>
+
+    <section id="mission" class="mission panel">
+      <div><div class="eyebrow">AIX / 03</div><h2 data-i18n="missionTitle">AI should be useful<br>and accessible.</h2></div>
+      <div><p data-i18n="missionCopy">We are starting small: a practical AI hub, transparent development and an open community. Our long-term ambition is to support accessible AI tools and open research.</p><p class="muted" data-i18n="missionDisclaimer">AIX is an independent early-stage concept and is not affiliated with any AI provider or blockchain network.</p></div>
+    </section>
+
+    <section id="roadmap" class="roadmap-section">
+      <div class="eyebrow">AIX / 04</div><h2 data-i18n="roadmapTitle">Build first. Token later.</h2>
+      <div class="roadmap">
+        <div class="roadmap-item current"><span>01</span><div><h3 data-i18n="phaseOne">Prototype</h3><p data-i18n="phaseOneCopy">Build and test the free AI experience.</p></div><b data-i18n="phaseNow">NOW</b></div>
+        <div class="roadmap-item"><span>02</span><div><h3 data-i18n="phaseTwo">Community</h3><p data-i18n="phaseTwoCopy">Invite users, collect feedback and welcome contributors.</p></div><b data-i18n="phaseNext">NEXT</b></div>
+        <div class="roadmap-item"><span>03</span><div><h3 data-i18n="phaseThree">Research</h3><p data-i18n="phaseThreeCopy">Study sustainable utility, security and legal requirements.</p></div><b data-i18n="phaseLater">LATER</b></div>
+        <div class="roadmap-item"><span>04</span><div><h3 data-i18n="phaseFour">Token review</h3><p data-i18n="phaseFourCopy">Only consider a token after independent legal and technical review.</p></div><b data-i18n="phaseLater">LATER</b></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">A</span><span>AIX</span></a><p data-i18n="footerLine">Built carefully, in public. Early prototype · 2026</p><span class="footer-token" data-i18n="tokenNote">No token issued or offered.</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
