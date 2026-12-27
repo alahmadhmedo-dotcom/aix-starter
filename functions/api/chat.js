@@ -28,6 +28,6 @@ export async function onRequestPost({ request, env }) {
     })
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) return Response.json({ error: "AI provider request failed", details: data.error || "Provider unavailable" }, { status: 502 });
+  if (!response.ok) return Response.json({ error: "AI provider request failed", details: typeof data.error === "string" ? data.error : JSON.stringify(data.error || data) }, { status: 502 });
   return Response.json({ answer: data.choices?.[0]?.message?.content || "No response returned." });
 }
